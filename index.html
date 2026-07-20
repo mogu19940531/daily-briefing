@@ -1,182 +1,108 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>每日大佬追踪 — 2026年7月20日</title>
-<style>
-  :root { --bg: #F8F9FB; --card: #FFFFFF; --text: #1A1A2E; --muted: #6B7280; --border: #E5E7EB; --shadow: 0 1px 3px rgba(0,0,0,.06); --tech: #2563eb; --tech-bg: #eff6ff; --fin: #059669; --fin-bg: #ecfdf5; --crypto: #d97706; --crypto-bg: #fffbeb; --pol: #dc2626; --pol-bg: #fef2f2; }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; padding: 20px 16px 40px; max-width: 960px; margin: 0 auto; }
-  .header { text-align: center; padding: 32px 0 24px; border-bottom: 2px solid var(--border); margin-bottom: 28px; }
-  .header h1 { font-size: 26px; font-weight: 800; }
-  .header .date { font-size: 14px; color: var(--muted); margin-top: 6px; }
-  .header .stats { display: flex; justify-content: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
-  .header .stats span { font-size: 12px; color: var(--muted); background: #e5e7eb; padding: 3px 12px; border-radius: 20px; }
-  .search-wrap { display: flex; justify-content: center; margin-top: 16px; }
-  .search-wrap input { width: 100%; max-width: 420px; padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 24px; font-size: 14px; outline: none; transition: border-color .2s; background: #fff; }
-  .search-wrap input:focus { border-color: #2563eb; }
-  mark { background: #fef08a; color: #1A1A2E; padding: 1px 3px; border-radius: 2px; }
-  .bs-title { font-size: 1.15rem; font-weight: 700; margin: 36px 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--border); display: flex; align-items: center; gap: 8px; }
-  .d-tech { width: 10px; height: 10px; border-radius: 50%; background: var(--tech); }
-  .d-fin { width: 10px; height: 10px; border-radius: 50%; background: var(--fin); }
-  .d-crypto { width: 10px; height: 10px; border-radius: 50%; background: var(--crypto); }
-  .d-pol { width: 10px; height: 10px; border-radius: 50%; background: var(--pol); }
-  .person { background: var(--card); border-radius: 10px; box-shadow: var(--shadow); margin-bottom: 20px; overflow: hidden; }
-  .person-header { padding: 14px 20px; display: flex; align-items: baseline; gap: 10px; border-left: 4px solid transparent; flex-wrap: wrap; }
-  .person-header.tech { border-left-color: var(--tech); background: var(--tech-bg); }
-  .person-header.fin { border-left-color: var(--fin); background: var(--fin-bg); }
-  .person-header.crypto { border-left-color: var(--crypto); background: var(--crypto-bg); }
-  .person-header.pol { border-left-color: var(--pol); background: var(--pol-bg); }
-  .person-header .pnum { font-size: 19px; font-weight: 800; min-width: 32px; }
-  .person-header.tech .pnum { color: var(--tech); } .person-header.fin .pnum { color: var(--fin); }
-  .person-header.crypto .pnum { color: var(--crypto); } .person-header.pol .pnum { color: var(--pol); }
-  .person-header .pname { font-size: 16px; font-weight: 700; }
-  .person-header .ptitle { font-size: 12px; color: var(--muted); }
-  .person-header .flag { font-size: 12px; margin-left: auto; white-space: nowrap; padding: 1px 8px; border-radius: 10px; }
-  .flag.us { background: #dbeafe; color: #1e40af; } .flag.cn { background: #fee2e2; color: #991b1b; }
-  .events { padding: 6px 20px 16px; }
-  .ev { padding: 12px 0; border-bottom: 1px solid #f1f5f9; }
-  .ev:last-child { border-bottom: none; }
-  .ev-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
-  .ev-head .tag { font-size: 10px; font-weight: 600; white-space: nowrap; padding: 2px 10px; border-radius: 5px; min-width: 72px; text-align: center; }
-  .tag.ipo{background:#fef3c7;color:#92400e}.tag.product{background:#dbeafe;color:#1e40af}
-  .tag.speech{background:#ede9fe;color:#6d28d9}.tag.invest{background:#d1fae5;color:#065f46}
-  .tag.warn{background:#fee2e2;color:#991b1b}.tag.deal{background:#fce7f3;color:#9d174d}
-  .tag.data{background:#e0f2fe;color:#075985}.tag.policy{background:#fef2f2;color:#b91c1c}
-  .ev-head .ev-label { font-size: 13px; font-weight: 700; }
-  .ev-body { font-size: 13.5px; color: #374151; line-height: 1.8; }
-  .ev-body .hl { background: linear-gradient(180deg, transparent 60%, #fef08a 60%); padding: 0 2px; }
-  .ev-body strong { color: #1A1A2E; }
-  .links { padding: 0 20px 12px; font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; }
-  .links a { color: var(--tech); text-decoration: none; }
-  .signals { background: var(--card); border-radius: 10px; box-shadow: var(--shadow); padding: 20px 24px; margin-top: 36px; }
-  .signals h3 { font-size: 15px; font-weight: 700; margin-bottom: 12px; }
-  .signal { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f1f5f9; align-items: flex-start; }
-  .signal:last-child { border-bottom: none; }
-  .signal .level { font-size: 11px; white-space: nowrap; min-width: 50px; text-align: center; padding-top: 1px; }
-  .signal .text { font-size: 13.5px; flex: 1; line-height: 1.7; }
-  .footer { text-align: center; margin-top: 36px; padding: 16px; font-size: 12px; color: #94a3b8; border-top: 1px solid var(--border); }
-  @media (max-width: 640px) { body { padding: 8px; } .header h1 { font-size: 20px; } .ev-head { flex-wrap: wrap; } }
-</style>
-</head>
-<body>
-<div class="header">
-  <h1>🔥 中美大佬每日追踪</h1>
-  <div class="date">2026年7月20日 · 星期一 · 覆盖 109 人 · 本期 22 人</div>
-  <div class="stats"><span>🤖 科技 11人</span><span>📈 金融 4人</span><span>🪙 币圈 3人</span><span>🏛️ 政界 4人</span></div>
-  <div class="search-wrap"><input type="text" id="searchBox" placeholder="🔍 搜索人名、公司、事件关键词…" oninput="doSearch()"></div>
-</div>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>每日大佬追踪 — 2026年7月21日</title>
+<style>:root{--bg:#F8F9FB;--card:#FFF;--text:#1A1A2E;--muted:#6B7280;--border:#E5E7EB;--shadow:0 1px 3px rgba(0,0,0,.06);--tech:#2563eb;--tech-bg:#eff6ff;--fin:#059669;--fin-bg:#ecfdf5;--crypto:#d97706;--crypto-bg:#fffbeb;--pol:#dc2626;--pol-bg:#fef2f2}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.75;padding:20px 16px 40px;max-width:960px;margin:0 auto}
+.header{text-align:center;padding:32px 0 24px;border-bottom:2px solid var(--border);margin-bottom:28px}
+.header h1{font-size:26px;font-weight:800}.header .date{font-size:14px;color:var(--muted);margin-top:6px}
+.header .stats{display:flex;justify-content:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.header .stats span{font-size:12px;color:var(--muted);background:#e5e7eb;padding:3px 12px;border-radius:20px}
+.search-wrap{display:flex;justify-content:center;margin-top:16px}
+.search-wrap input{width:100%;max-width:420px;padding:10px 16px;border:2px solid #e2e8f0;border-radius:24px;font-size:14px;outline:none;transition:border-color .2s;background:#fff}
+.search-wrap input:focus{border-color:#2563eb}mark{background:#fef08a;color:#1A1A2E;padding:1px 3px;border-radius:2px}
+.bs-title{font-size:1.15rem;font-weight:700;margin:36px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--border);display:flex;align-items:center;gap:8px}
+.d-tech{width:10px;height:10px;border-radius:50%;background:var(--tech)}.d-fin{width:10px;height:10px;border-radius:50%;background:var(--fin)}
+.d-crypto{width:10px;height:10px;border-radius:50%;background:var(--crypto)}.d-pol{width:10px;height:10px;border-radius:50%;background:var(--pol)}
+.person{background:var(--card);border-radius:10px;box-shadow:var(--shadow);margin-bottom:20px;overflow:hidden}
+.person-header{padding:14px 20px;display:flex;align-items:baseline;gap:10px;border-left:4px solid transparent;flex-wrap:wrap}
+.person-header.tech{border-left-color:var(--tech);background:var(--tech-bg)}.person-header.fin{border-left-color:var(--fin);background:var(--fin-bg)}
+.person-header.crypto{border-left-color:var(--crypto);background:var(--crypto-bg)}.person-header.pol{border-left-color:var(--pol);background:var(--pol-bg)}
+.person-header .pnum{font-size:19px;font-weight:800;min-width:32px}
+.person-header.tech .pnum{color:var(--tech)}.person-header.fin .pnum{color:var(--fin)}
+.person-header.crypto .pnum{color:var(--crypto)}.person-header.pol .pnum{color:var(--pol)}
+.person-header .pname{font-size:16px;font-weight:700}.person-header .ptitle{font-size:12px;color:var(--muted)}
+.person-header .flag{font-size:12px;margin-left:auto;white-space:nowrap;padding:1px 8px;border-radius:10px}
+.flag.us{background:#dbeafe;color:#1e40af}.flag.cn{background:#fee2e2;color:#991b1b}
+.events{padding:6px 20px 16px}.ev{padding:12px 0;border-bottom:1px solid #f1f5f9}.ev:last-child{border-bottom:none}
+.ev-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.ev-head .tag{font-size:10px;font-weight:600;white-space:nowrap;padding:2px 10px;border-radius:5px;min-width:72px;text-align:center}
+.tag.ipo{background:#fef3c7;color:#92400e}.tag.product{background:#dbeafe;color:#1e40af}
+.tag.speech{background:#ede9fe;color:#6d28d9}.tag.invest{background:#d1fae5;color:#065f46}
+.tag.warn{background:#fee2e2;color:#991b1b}.tag.deal{background:#fce7f3;color:#9d174d}
+.tag.data{background:#e0f2fe;color:#075985}.tag.policy{background:#fef2f2;color:#b91c1c}
+.ev-head .ev-label{font-size:13px;font-weight:700}
+.ev-body{font-size:13.5px;color:#374151;line-height:1.8}
+.ev-body .hl{background:linear-gradient(180deg,transparent 60%,#fef08a 60%);padding:0 2px}
+.ev-body strong{color:#1A1A2E}
+.links{padding:0 20px 12px;font-size:11px;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px}
+.links a{color:var(--tech);text-decoration:none}
+.signals{background:var(--card);border-radius:10px;box-shadow:var(--shadow);padding:20px 24px;margin-top:36px}
+.signals h3{font-size:15px;font-weight:700;margin-bottom:12px}
+.signal{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f1f5f9;align-items:flex-start}.signal:last-child{border-bottom:none}
+.signal .level{font-size:11px;white-space:nowrap;min-width:50px;text-align:center;padding-top:1px}
+.signal .text{font-size:13.5px;flex:1;line-height:1.7}
+.footer{text-align:center;margin-top:36px;padding:16px;font-size:12px;color:#94a3b8;border-top:1px solid var(--border)}
+@media(max-width:640px){body{padding:8px}.header h1{font-size:20px}.ev-head{flex-wrap:wrap}}</style></head><body>
+<div class="header"><h1>🔥 中美大佬每日追踪</h1><div class="date">2026年7月21日 · 星期二 · 覆盖 109 人 · 本期 18 人</div><div class="stats"><span>🤖 科技 7人</span><span>📈 金融 3人</span><span>🪙 币圈 3人</span><span>🏛️ 政界 5人</span></div><div class="search-wrap"><input type="text" id="searchBox" placeholder="🔍 搜索人名、公司、事件关键词…" oninput="doSearch()"></div></div>
 
-<h2 class="bs-title"><span class="d-tech"></span>🤖 科技 — 中国 · WAIC 2026 特辑</h2>
+<h2 class="bs-title"><span class="d-pol"></span>🔥 今日头条：伊朗停火提案 + 习近平 WAIC 讲话</h2>
 
-<div class="person"><div class="person-header tech"><span class="pnum">1</span><span class="pname">张一鸣 / 梁汝波</span><span class="ptitle">字节跳动创始人 / CEO</span><span class="flag cn">🇨🇳</span></div>
+<div class="person"><div class="person-header pol"><span class="pnum">1</span><span class="pname">伊朗局势</span><span class="ptitle">Qatar/Pakistan 提出 10 天停火提案 · 油价 $91→$85 · BTC 冲 $65,700</span><span class="flag us">🌍</span></div>
 <div class="events">
-<div class="ev"><div class="ev-head"><span class="tag product">📱 豆包手机</span><span class="ev-label">首款 AI 智能体手机亮相 WAIC，首批备货 10 万台，AI 战略从应用层向 OS 级延伸</span></div><div class="ev-body">7 月 17-19 日 WAIC 2026 上，字节联合中兴努比亚推出的 <strong>"豆包 AI 智能体手机"</strong>首次公开展出。该机搭载已通过国家网信办备案的端侧大模型，是字节从纯软件 AI 向"AI+硬件"战略延伸的标志性产品。首批备货约 <strong>10 万台</strong>，与 Apple 智能、华为小艺同步完成端侧 AI 合规认证。豆包智能体日活位居国内前列，火山引擎占国内公有云大模型调用市场份额 <span class="hl">49.5%</span>。但即梦视频产品仍消耗字节内部半数算力资源且成本仅回收约一成——硬件能否成为字节 AI 商业化的破局点，市场高度关注。</div></div>
+<div class="ev"><div class="ev-head"><span class="tag deal">🕊️ 停火提案</span><span class="ev-label">Qatar 和 Pakistan 联合提出 10 天停火，市场瞬间拉升后回归理性</span></div><div class="ev-body">7 月 20 日，调解方 Qatar 和 Pakistan 向美伊双方提出 <strong>10 天临时停火提案</strong>，旨在重启 6/17 签署但已被双方撕毁的 MoU。消息传出后油价短线跳水 ~$3（布伦特从 $91 跌至 $85）、BTC 涨 1% 至 $64,900。但截至 7/21 清晨，<strong>双方均未正式接受</strong>——市场将此解读为谈判信号而非真正的去升级。Trump 此前对 NewsNation 的表态（"我完全不在乎"伊朗中止协议）和伊朗 Supreme Leader Mojtaba Khamenei 的强硬回应（Trump 签名"毫无价值"）使任何停火协议的可信度大打折扣。<br><br>美军连续第九夜空袭伊朗目标，Trump 威胁若谈判不恢复将打击伊朗发电厂和桥梁。冲突自 2/28 爆发以来美军累计阵亡 <strong>17+人</strong>、420+ 人受伤。霍尔木兹海峡日均通行量仅 ~40 艘（战前 125-140 艘），全球约 20% 石油运输受阻。布伦特周一一度冲至 <span class="hl">$91/桶</span>（一个月新高），之后在停火消息和获利回吐下拉回 $85。能源通胀正迫使市场重新定价加息预期。</div></div>
 </div></div>
 
-<div class="person"><div class="person-header tech"><span class="pnum">2</span><span class="pname">马化腾 / 腾讯 Robotics X</span><span class="ptitle">腾讯 CEO / 机器人实验室</span><span class="flag cn">🇨🇳</span></div>
+<div class="person"><div class="person-header pol"><span class="pnum">2</span><span class="pname">习近平</span><span class="ptitle">国家主席 · 亲临 WAIC 2026 发表讲话</span><span class="flag cn">🇨🇳</span></div><div class="events"><div class="ev"><div class="ev-head"><span class="tag speech">🎤 WAIC 讲话</span><span class="ev-label">习近平亲临 WAIC 2026，提出"开放共赢、驱动创新"四点意见</span></div><div class="ev-body">7 月 20 日习近平<strong>亲自出席</strong> WAIC 2026 并发表讲话，提出"坚持开放共赢，驱动创新发展"等四点意见。这是中国最高领导人首次亲临 WAIC——此前均为贺信或视频致辞。信号极为明确：<strong>AI 已成为中国最高战略优先级</strong>。本届 WAIC 创历届之最：上海世博/徐汇/张江三地四馆、总面积超 10 万㎡、展出 <span class="hl">108 款芯片、261 款大模型、208 款具身智能终端、300+ 台机器人</span>。上海千亿市值公司一年内从 16 家增至 26 家，信息技术类市值占比从 21.8% 飙升至 51.7% 首次过半。高盛发布"做多中国 AI 全产业链"研报，全球资本加速涌入。</div></div></div></div>
+
+<h2 class="bs-title"><span class="d-crypto"></span>🪙 BTC 突破 $65,000：战争+加息双重考验下的韧性</h2>
+
+<div class="person"><div class="person-header crypto"><span class="pnum">3</span><span class="pname">加密市场</span><span class="ptitle">BTC $65,000-65,700 · 九月加息概率 63% · 机构科技股创纪录抛售</span><span class="flag us">🌍</span></div>
 <div class="events">
-<div class="ev"><div class="ev-head"><span class="tag product">🏆 Hy3 登顶</span><span class="ev-label">混元 Hy3 上线一周调用量暴增 68 倍，登顶全球最大 API 平台 OpenRouter 榜首</span></div><div class="ev-body">腾讯混元 Hy3 大模型上线一周，调用量增长超 <span class="hl">68 倍</span>，直接登顶全球最大 API 聚合平台 OpenRouter 调用量第一。这是中国大模型首次在全球 API 调用榜单上夺冠——标志着中国 AI 从"追赶"到"正面竞争"的转折。</div></div>
-<div class="ev"><div class="ev-head"><span class="tag product">🤖 具身智能</span><span class="ev-label">WAIC 发布具身智能基座模型和 TairosAgent 框架，展示"小六"机器人</span></div><div class="ev-body">WAIC 期间腾讯 Robotics X 实验室发布 <strong>Hy-Embodied-VLM-1.0</strong> 等具身智能系列模型和具身原生智能体框架 <strong>TairosAgent</strong>，并展示新一代示范机器人"小六"及办公智能体 WorkBuddy。元宝与京东 AI Agent 已于 7/15 完成 A2A 生态打通。微信"小微"AI 助手持续灰度测试，吐司 App iOS 版已上线。</div></div>
+<div class="ev"><div class="ev-head"><span class="tag data">📊 BTC 突破</span><span class="ev-label">BTC 触及一个月新高 $65,700，$65K 关键阻力位反复争夺</span></div><div class="ev-body">7 月 20-21 日 BTC 触及 <span class="hl">$65,700</span>（一个月新高），随后回落至 $65,000 附近。这是 BTC 自 6 月下旬跌至 $58,000 以来最接近突破 $66,000 的一次。关键支撑：① ETF 流入恢复——连续 4 天净流入，BlackRock IBIT 单日 $1.38 亿领先；② 链上数据看涨——交易所 BTC 供应量创 2017 年以来最低，长期持有者控制 79% 流通量；③ 恐惧贪婪指数升至 <span class="hl">29</span>（6 月初以来最高），恐慌情绪逐步消退。技术面：200 周均线 $63,300 形成支撑，$66,300 是必须突破的阻力位，突破后目标 $67-69K。</div></div>
+<div class="ev"><div class="ev-head"><span class="tag warn">⚠️ 加息重燃</span><span class="ev-label">九月加息概率从 17% 飙升至 63%，7/29 FOMC 成 BTC 方向选择关键</span></div><div class="ev-body">油价 $91/桶重新点燃通胀恐慌。九月加息概率从 6 月 CPI 公布后的 ~17% 急升至 <span class="hl">63%</span>。10 年期美债收益率升至 4.59%。高盛数据显示对冲基金在过去 8 周中有 6 周净卖出科技股，为至少十年来最大 8 周抛售潮。本周微软、Alphabet、Meta、Amazon 将公布 Q2 财报。7/28-29 FOMC 是 Warsh 的第二次会议——若口风比 7 月初 ECB 论坛更鹰派（即推翻"通胀风险在消退"判断），BTC 可能从 $65K 回撤至 $62-64K；若维持软化态度，BTC 有望突破 $66K 测试 $70K。</div></div>
 </div></div>
 
-<div class="person"><div class="person-header tech"><span class="pnum">3</span><span class="pname">任正非 / 华为昇腾</span><span class="ptitle">华为创始人 / 昇腾计算</span><span class="flag cn">🇨🇳</span></div>
-<div class="events"><div class="ev"><div class="ev-head"><span class="tag product">🚀 Atlas 950</span><span class="ev-label">昇腾 950 超节点真机首次公开亮相：1 EFLOPS FP8 算力，面向万亿大模型</span></div><div class="ev-body">WAIC 2026 上华为 <strong>昇腾 950 超节点（Atlas 950 SuperPoD）</strong>真机首次公开亮相，提供 <span class="hl">1 EFLOPS</span> FP8 算力，专为万亿级大模型训练设计——这是目前国产 AI 算力的最高水平。此前推出的基于"韬定律 V2"的芯片方法论继续引领行业话题（腾讯研究院 AI 关键词榜首）。"鹏城云脑"超大规模国产智能算力系统工程获国家科技进步奖一等奖。但 DeepSeek 自研推理芯片以减少对华为依赖的动作，意味着华为昇腾在国产 AI 芯片市场的"唯一供应商"地位正面临来自客户的竞争。</div></div></div></div>
+<div class="person"><div class="person-header crypto"><span class="pnum">4</span><span class="pname">Michael Saylor</span><span class="ptitle">Strategy 创始人/执行主席</span><span class="flag us">🇺🇸</span></div><div class="events"><div class="ev"><div class="ev-head"><span class="tag invest">📊 静默持仓</span><span class="ev-label">843,706 BTC 未动，BTC 突破 $65K 验证"卖币疲劳"逻辑</span></div><div class="ev-body">Strategy 自 7/6 第二笔 $2.16 亿卖币后持续静默。BTC 从 7 月初 $58K 反弹至 $65.7K（+13%）且两次卖币后均未出现恐慌性下跌——"信号疲劳"已成事实。市场正将 Saylor 卖币从"基本面信号"降级为"企业财务操作"。</div></div></div></div>
 
-<div class="person"><div class="person-header tech"><span class="pnum">4</span><span class="pname">马云 / 平头哥</span><span class="ptitle">阿里巴巴创始人 / 平头哥半导体</span><span class="flag cn">🇨🇳</span></div>
-<div class="events"><div class="ev"><div class="ev-head"><span class="tag product">🔬 真武 M890</span><span class="ev-label">平头哥自研 AI 芯片"真武 M890"亮相 WAIC，阿里加入"自研芯片"大军</span></div><div class="ev-body">阿里旗下平头哥半导体在 WAIC 上展示了自研 AI 芯片 <strong>"真武 M890"</strong>——继华为昇腾/昆仑芯/DeepSeek 推理芯片之后，又一家中国科技巨头加入自研 AI 芯片阵营。至此中国 AI 头部公司（华为/阿里/百度/字节/DeepSeek）已全面铺开"模型+芯片"全栈化战略。阿里同时推进千问第三方 Agent 生态开放，AI 云收入 Q1 连续 11 季三位数增长。</div></div></div></div>
+<div class="person"><div class="person-header crypto"><span class="pnum">5</span><span class="pname">Arthur Hayes</span><span class="ptitle">BitMEX 联合创始人 · Maelstrom CIO</span><span class="flag us">🇺🇸</span></div><div class="events"><div class="ev"><div class="ev-head"><span class="tag invest">🎯 全面验证</span><span class="ev-label">油价 $91→法币贬值→BTC $65K 韧性，Hayes 框架获市场全验证</span></div><div class="ev-body">Hayes 5 月"地缘冲突加速法币贬值→BTC 最终受益"的逻辑链获得完美验证：伊朗停火破裂→霍尔木兹海峡封锁→油价冲 $91→CPI 承压→央行维持宽松→BTC 在战争+加息双重压力下守住 $65K。与传统风险资产（美股科技被创纪录抛售）相比，BTC 表现出了显著的独立韧性。</div></div></div></div>
 
-<div class="person"><div class="person-header tech"><span class="pnum">5</span><span class="pname">杨植麟</span><span class="ptitle">月之暗面 Moonshot AI CEO</span><span class="flag cn">🇨🇳</span></div>
-<div class="events"><div class="ev"><div class="ev-head"><span class="tag product">🚀 Kimi K3</span><span class="ev-label">2.8 万亿参数开源模型跑赢 GPT-5.6，7/27 完整发布</span></div><div class="ev-body">月之暗面 Kimi K3 在基准测试跑赢 GPT-5.6 和 Claude Fable 5 的消息持续发酵，7 月 27 日完整公开发布将是全球 AI 竞争的关键节点。但值得注意的是——Kimi K3 引发全球半导体抛售（担忧 AI 模型商品化降低芯片需求），也意外冲击了转型 AI 数据中心业务的比特币矿企。中国开源首次在顶级基准上击败美国闭源旗舰的余波仍在扩散。</div></div></div></div>
+<h2 class="bs-title"><span class="d-tech"></span>🤖 科技 — WAIC 2026 专题</h2>
 
-<div class="person"><div class="person-header tech"><span class="pnum">6</span><span class="pname">梁文锋 / 智谱</span><span class="ptitle">DeepSeek 创始人 / 智谱 AI</span><span class="flag cn">🇨🇳</span></div>
-<div class="events"><div class="ev"><div class="ev-head"><span class="tag data">🫥 WAIC 缺席</span><span class="ev-label">DeepSeek 和智谱双双缺席 WAIC，大模型厂商从"秀肌肉"切换到"落地战"</span></div><div class="ev-body">2026 年 WAIC 出现罕见一幕：DeepSeek 和智谱——两家中国 AI 大模型头部公司——<strong>双双缺席</strong>。与此同时阶跃星辰在会场"卖手机"。中国大模型行业从"卷参数秀肌肉"彻底切换到<strong>"落地战"</strong>：DeepSeek 专注于自研推理芯片和 API 商业化（月调用量 45 亿次），智谱聚焦政企市场。行业共识：能否赚钱比能否跑分更重要。</div></div></div></div>
+<div class="person"><div class="person-header tech"><span class="pnum">6</span><span class="pname">马化腾 / 腾讯</span><span class="ptitle">腾讯 CEO · 混元 Hy3 登顶全球 API 调用榜首</span><span class="flag cn">🇨🇳</span></div><div class="events"><div class="ev"><div class="ev-head"><span class="tag product">🏆 全球第一</span><span class="ev-label">混元 Hy3 登顶 OpenRouter 榜首，具身智能三件套亮相 WAIC</span></div><div class="ev-body">腾讯 WAIC 最大赢家：混元 Hy3 上线一周调用量暴增 <span class="hl">68 倍</span>，登顶全球最大 API 聚合平台 OpenRouter——中国大模型首次在全球调用榜夺冠；Robotics X 实验室发布 Hy-Embodied 系列模型和 TairosAgent 框架，"小六"机器人亮相；元宝与京东 7/15 完成 A2A 打通。</div></div></div></div>
 
-<div class="person"><div class="person-header tech"><span class="pnum">7</span><span class="pname">李彦宏</span><span class="ptitle">百度 CEO</span><span class="flag cn">🇨🇳</span></div>
-<div class="events"><div class="ev"><div class="ev-head"><span class="tag product">🚀 芯云模体</span><span class="ev-label">昆仑芯三万卡集群+自研 GPU 云 40.4% 市占，百度全栈 AI 升级</span></div><div class="ev-body">百度在 WAIC 展示"芯云模体"全栈 AI 升级。昆仑芯 P800 <strong>三万卡集群</strong>已服役，自研 GPU 云市场份额 <span class="hl">40.4%</span> 中国第一。在阿里/字节收缩 AI 应用生成赛道之时，百度"秒哒"仍在坚持。但商业化路径仍面临全行业"算不清账"的共同困境。</div></div></div></div>
+<div class="person"><div class="person-header tech"><span class="pnum">7</span><span class="pname">任正非 / 华为</span><span class="ptitle">华为创始人 · 昇腾 950 真机 1 EFLOPS</span><span class="flag cn">🇨🇳</span></div><div class="events"><div class="ev"><div class="ev-head"><span class="tag product">🚀 Atlas 950</span><span class="ev-label">1 EFLOPS 国产最强算力亮相，习近平参观 WAIC 展台</span></div><div class="ev-body">华为昇腾 950 超节点（Atlas 950 SuperPoD）真机首次公开，提供 <span class="hl">1 EFLOPS FP8</span> 算力。习近平亲临 WAIC 使华为展台获得超高级别曝光。"韬定律 V2"持续领衔腾讯 AI 关键词榜首。</div></div></div></div>
 
-<h2 class="bs-title"><span class="d-tech"></span>🤖 科技 — 美国</h2>
+<div class="person"><div class="person-header tech"><span class="pnum">8</span><span class="pname">张一鸣 / 字节</span><span class="ptitle">字节跳动创始人 · 豆包 AI 手机首秀</span><span class="flag cn">🇨🇳</span></div><div class="events"><div class="ev"><div class="ev-head"><span class="tag product">📱 豆包手机</span><span class="ev-label">首款 AI 智能体手机 WAIC 展出，首批 10 万台，AI 从软件到硬件</span></div><div class="ev-body">联合中兴努比亚推出"豆包 AI 智能体手机"，与 Apple 智能/华为小艺同步通过端侧 AI 备案。硬件是字节从纯软件 AI 向"AI+硬件"战略延伸的第一步。但即梦视频消耗半数算力且成本仅回收一成——商业化仍是硬骨头。</div></div></div></div>
 
-<div class="person"><div class="person-header tech"><span class="pnum">8</span><span class="pname">Elon Musk vs Sam Altman</span><span class="ptitle">Tesla/SpaceX/xAI CEO × OpenAI CEO</span><span class="flag us">🇺🇸</span></div>
-<div class="events">
-<div class="ev"><div class="ev-head"><span class="tag speech">🔥 口水战续</span><span class="ev-label">X 平台骂战影响持续扩散，Meta 站队 Musk，OpenAI 推 GPT-5.6 Sol 正面竞争</span></div><div class="ev-body">7 月 11-12 日 Musk 七称 Altman <strong>"Scam Altman"</strong>的 X 平台骂战余波未平。Meta 公开表态"支持 Musk"后，Zuckerberg 与 Altman 的关系也趋于微妙。OpenAI 的 GPT-5.6 Sol 和 xAI 的 Grok 4.5 在 AI Agent 市场正面竞争，Apple 诉 OpenAI 商业机密案（7/10 提起）持续发酵。Musk 律师 William Savitt 的庭上交叉质询被称为"可能动摇科技市场"的秘密武器。</div></div>
-<div class="ev"><div class="ev-head"><span class="tag deal">🇨🇳 访华余波</span><span class="ev-label">Musk 和 Huang 随 Trump 访华后，H200 有条件出口获批，科技外交新模式确立</span></div><div class="ev-body">7 月中旬 Musk 和黄仁勋同乘空军一号随 Trump 访华的影响仍在评估中。H200 有条件出口中国获批，但 Blackwell/Rubin 仍受限。科技领袖直接嵌入最高级别外交行动的模式引发广泛讨论——是新的常态还是特例？</div></div>
-</div></div>
+<div class="person"><div class="person-header tech"><span class="pnum">9</span><span class="pname">梁文锋 / DeepSeek</span><span class="ptitle">DeepSeek 创始人 · WAIC 缺席引发讨论</span><span class="flag cn">🇨🇳</span></div><div class="events"><div class="ev"><div class="ev-head"><span class="tag data">🫥 缺席意义</span><span class="ev-label">DeepSeek 和智谱双双缺席 WAIC，埋头搞自研芯片和商业化落地</span></div><div class="ev-body">WAIC 最大意外：DeepSeek 和智谱双双缺席。背后原因——DeepSeek 忙于自研推理芯片 + API 商业化（月调用量 45 亿次）。行业信号清晰：<strong>能赚钱比能跑分重要。</strong></div></div></div></div>
 
-<div class="person"><div class="person-header tech"><span class="pnum">9</span><span class="pname">Jensen Huang</span><span class="ptitle">NVIDIA CEO · Time 年度人物</span><span class="flag us">🇺🇸</span></div>
-<div class="events"><div class="ev"><div class="ev-head"><span class="tag data">🌏 全球穿梭</span><span class="ev-label">东京供应链密会→北京随总统访华→NVIDIA 市值 $5.1 万亿</span></div><div class="ev-body">黄仁勋 7 月中旬的行程堪称 AI 时代的"全球 CEO 外交"范本：7/16 东京神田密会日本半导体供应链 CEO（铠侠/东京电子/信越化学/味之素/住友电工）→ 随即乘空军一号赴北京参加 Trump-Xi 会晤。NVIDIA 市值此时已突破 <span class="hl">$5.1 万亿</span>。Time 年度人物封面上与 Musk、Altman、苏姿丰等共坐纽约高空钢梁。</div></div></div></div>
+<div class="person"><div class="person-header tech"><span class="pnum">10</span><span class="pname">马云 / 平头哥</span><span class="ptitle">阿里巴巴 · 真武 M890 AI 芯片</span><span class="flag cn">🇨🇳</span></div><div class="events"><div class="ev"><div class="ev-head"><span class="tag product">🔬 真武 M890</span><span class="ev-label">平头哥自研 AI 芯片亮相，中国"模型+芯片"全栈化格局成型</span></div><div class="ev-body">至此华为/阿里/百度/字节/DeepSeek 五家中国 AI 头部公司全部铺开自研芯片。从"买芯片"到"造芯片"的产业转型正在重塑中国 AI 供应链。高盛"做多中国 AI 全产业链"研报进一步推高市场热情。</div></div></div></div>
 
-<div class="person"><div class="person-header tech"><span class="pnum">10</span><span class="pname">Tim Cook</span><span class="ptitle">Apple CEO</span><span class="flag us">🇺🇸</span></div>
-<div class="events"><div class="ev"><div class="ev-head"><span class="tag warn">🍎 vs OpenAI</span><span class="ev-label">Apple 诉 OpenAI 商业机密案：AI 合作伙伴反目，年底 AI 硬件计划蒙阴影</span></div><div class="ev-body">Apple 7/10 起诉 OpenAI 窃取商业机密（指控前 Apple 高管 Tang Tan 指示求职者携带"实物部件"参加面试）直接威胁 OpenAI 计划于 2026 年底推出的消费级 AI 硬件设备。同时也令 Apple Intelligence 和 Siri 依赖 OpenAI 提供核心 AI 支持的合作伙伴关系面临尴尬。该案在 WAIC 期间也被广泛讨论——中美 AI 法律战和产品战正同步升级。</div></div></div></div>
+<div class="person"><div class="person-header tech"><span class="pnum">11</span><span class="pname">Elon Musk vs Sam Altman</span><span class="ptitle">xAI × OpenAI · 全球 AI 竞赛</span><span class="flag us">🇺🇸</span></div><div class="events"><div class="ev"><div class="ev-head"><span class="tag data">🌐 WAIC 对照</span><span class="ev-label">WAIC 展示中国 AI 全产业链，Musk-Altman 口水战+法律战+产品战三维并行</span></div><div class="ev-body">WAIC 2026 以 108 款芯片+261 款大模型+300 台机器人的规模展现中国 AI 全产业链实力。与此同时，Musk（"Scam Altman"口水战+SpaceX $2.1 万亿市值+随 Trump 访华）和 Altman（5% 政府股权+GPT-5.6 Sol+Musk 调解+Apple 诉讼）正以口水战/法律战/产品战三维并行的方式定义美国 AI 叙事。全球 AI 竞赛从"谁有最强模型"升级为"谁有最完整产业链"。NVIDIA 市值 $5.1 万亿，GPU 垄断短期无解。</div></div></div></div>
 
-<div class="person"><div class="person-header tech"><span class="pnum">11</span><span class="pname">Dario Amodei</span><span class="ptitle">Anthropic CEO</span><span class="flag us">🇺🇸</span></div>
-<div class="events"><div class="ev"><div class="ev-head"><span class="tag data">📊 上市冲刺</span><span class="ev-label">Anthropic Q4 IPO 推进中，Claude Fable 5 被 Kimi K3 跑赢构成估值压力</span></div><div class="ev-body">Anthropic S-1 已秘密递交，估值 <span class="hl">$9,650 亿</span>。Claude Code 5 月年化收入 $470 亿。但 Kimi K3 在基准测试上跑赢 Claude Fable 5 的消息对其 IPO 定价构成潜在压力——如果中国开源模型能以更低成本达到同等水平，Anthropic 的高溢价估值逻辑将受到质疑。</div></div></div></div>
+<h2 class="bs-title"><span class="d-fin"></span>📈 金融 · 加息预期重燃 + 科技股创纪录抛售</h2>
 
-<h2 class="bs-title"><span class="d-fin"></span>📈 金融股票</h2>
+<div class="person"><div class="person-header fin"><span class="pnum">12</span><span class="pname">Kevin Warsh</span><span class="ptitle">美联储主席 · 7/29 FOMC 倒计时 8 天</span><span class="flag us">🇺🇸</span></div><div class="events"><div class="ev"><div class="ev-head"><span class="tag warn">⚠️ 加息重燃</span><span class="ev-label">九月加息概率 63%，油价 $91 推翻"通胀在消退"的乐观叙事</span></div><div class="ev-body">Warsh 7 月初 ECB 论坛"通胀风险在消退"的判断正被油价 $91/桶的残酷现实推翻。九月加息概率从 17% 急升至 <span class="hl">63%</span>。7/29 FOMC 是 Warsh 的第二次会议也是真正的政策考验：如果维持软化口风≈承认 6 月鹰派转向过度；如果重新转鹰≈自证 ECB 论坛判断失误。无论哪种选择都将深刻影响市场。微软/Alphabet/Meta/Amazon 本周 Q2 财报将提前提供 AI 需求强度信号。</div></div></div></div>
 
-<div class="person"><div class="person-header fin"><span class="pnum">12</span><span class="pname">Kevin Warsh</span><span class="ptitle">美联储主席</span><span class="flag us">🇺🇸</span></div>
-<div class="events">
-<div class="ev"><div class="ev-head"><span class="tag speech">🕊️ 口风软化</span><span class="ev-label">ECB 论坛："通胀风险在消退"，八个字改写市场预期，7 月加息概率骤降</span></div><div class="ev-body">7 月初 ECB 年度论坛上 Warsh 在葡萄牙辛特拉表示：通胀风险"<strong>已经下降</strong>"（have come down），通胀预期在过去四周有所缓和。这八个字的表述被市场视为 Warsh 上任以来<strong>首次口风软化</strong>——与 6/17 FOMC 上 9/18 成员预测加息的鹰派立场形成鲜明对比。6 月 CPI <span class="hl">3.5%</span>（远低于预期 3.8%）进一步佐证了通胀回落趋势。市场对 7/29 FOMC 加息概率降至 ~17%。但 Warsh 仍拒绝提供前瞻指引，维持"只讲事实"的 130 字声明风格。</div></div>
-<div class="ev"><div class="ev-head"><span class="tag warn">🤖 AI 通胀</span><span class="ev-label">Fed 会议纪要单独点名 AI 需求为新通胀压力来源</span></div><div class="ev-body">在 Warsh 口风软化的同时，Fed 会议纪要首次将 <strong>AI 基础设施需求</strong>列为独立通胀压力——警告 AI 数据中心建设和电力消耗可能在技术产品价格和电力成本两方面维持上行压力。这与 Dalio 6 月"AI 泡沫"警告高度呼应：四大云厂商每年数千亿美元的 AI 开支正在通过电价和芯片价格传导至整个经济。</div></div>
-</div></div>
+<div class="person"><div class="person-header fin"><span class="pnum">13</span><span class="pname">高盛 / 对冲基金</span><span class="ptitle">科技股创纪录抛售 · Big Tech 财报周</span><span class="flag us">🇺🇸</span></div><div class="events"><div class="ev"><div class="ev-head"><span class="tag data">📉 创纪录抛售</span><span class="ev-label">对冲基金 8 周 6 周净卖出科技股，十年最大抛售潮</span></div><div class="ev-body">高盛 Prime Brokerage 数据显示对冲基金在过去 8 周中有 6 周净卖出信息技术股——这是 <strong>至少十年来最大的 8 周抛售潮</strong>。Dow 周一跌 0.59%（307 点至 51,839）。本周微软/Alphabet/Meta/Amazon Q2 财报是 AI 需求强度的关键检验。高盛同时发布"做多中国 AI 全产业链"研报，全球资本正加速从美股科技向中国 AI 轮动。</div></div></div></div>
 
-<div class="person"><div class="person-header fin"><span class="pnum">13</span><span class="pname">Jerome Powell</span><span class="ptitle">美联储前主席</span><span class="flag us">🇺🇸</span></div>
-<div class="events"><div class="ev"><div class="ev-head"><span class="tag data">📊 时代对照</span><span class="ev-label">Warsh 口风转变反衬 Powell 时代遗产：从"前瞻指引"到"请勿猜测"</span></div><div class="ev-body">Warsh 在 ECB 论坛拒绝提供利率路径指引的姿态，与其前任 Powell 八年来依赖前瞻指引引导市场的风格形成鲜明对比。Powell 5/31 JFK 勇气奖上"Fed 正在经历压力测试"的告别警告，在 Warsh 主导的"极简主义 Fed"时代显得愈发有先见之明。</div></div></div></div>
-
-<div class="person"><div class="person-header fin"><span class="pnum">14</span><span class="pname">Jamie Dimon</span><span class="ptitle">JPMorgan CEO</span><span class="flag us">🇺🇸</span></div>
-<div class="events"><div class="ev"><div class="ev-head"><span class="tag data">📊 Q2 强劲</span><span class="ev-label">JPMorgan Q2 超预期 +2.5%，银行股财报季整体强劲，但 IBM -25% 拖累软件</span></div><div class="ev-body">Q2 银行财报季强劲收官：JPMorgan（+2.5%）、高盛（+9%）、美银（+1.9%）均超预期。标普 500 收于 <span class="hl">7,543.89</span>，年内涨约 10%。Warsh 口风软化+CPI 回落提振风险偏好，但 IBM 因收入预警暴跌 ~25% 拖累软件板块。富国银行维持年底目标 <span class="hl">7,800-8,000</span>。</div></div></div></div>
-
-<div class="person"><div class="person-header fin"><span class="pnum">15</span><span class="pname">Ray Dalio</span><span class="ptitle">Bridgewater 创始人</span><span class="flag us">🇺🇸</span></div>
-<div class="events"><div class="ev"><div class="ev-head"><span class="tag warn">🫧 泡沫验证</span><span class="ev-label">Dalio 6 月 AI 泡沫论获 Fed 会议纪要侧面印证：AI 需求正推高通胀</span></div><div class="ev-body">Dalio 6/3 Bloomberg 提出的"AI 泡沫"警告——四大云厂商 2026 年 AI 开支或达 $6,500 亿——在 Fed 7 月会议纪要中获得了侧面印证。Fed 首次单独点名 AI 基础设施为通胀压力来源，Dalio 预测的"投资狂热→泡沫破裂"链条正在积累条件。他提出的三大引爆点——Fed 紧缩、债市压力、台湾芯片出口中断——中第一个正在进入市场视野。</div></div></div></div>
-
-<h2 class="bs-title"><span class="d-crypto"></span>🪙 币圈</h2>
-
-<div class="person"><div class="person-header crypto"><span class="pnum">16</span><span class="pname">加密市场</span><span class="ptitle">BTC $64,524 · 7/29 FOMC 前夕 · Kimi K3 冲击余波</span><span class="flag us">🇺🇸</span></div>
-<div class="events">
-<div class="ev"><div class="ev-head"><span class="tag data">📊 区间震荡</span><span class="ev-label">BTC $64,524，$64,200-$66,300 箱体运行，7/29 FOMC 成关键催化剂</span></div><div class="ev-body">7 月 19-20 日 BTC 在 <span class="hl">$64,524</span> 附近交易，24h +0.85%。Polymarket 定价 $52,000 以上概率 <span class="hl">99.95%</span>，但 $66,000 概率仅 11.5%——市场共识是短期内突破 $66K 难度极大。技术面上 RSI 53.88（中性偏强），供应区 $64,662/需求区 $64,394。$60K-$68K 箱体已运行近两个月，<strong>7/29 FOMC</strong>（Warsh 的第二次会议）是打破僵局的最可能催化剂。若 Warsh 继续软化立场，BTC 可能借势突破 $66K 测试 $70K。</div></div>
-<div class="ev"><div class="ev-head"><span class="tag data">🏛️ 监管观望</span><span class="ev-label">CLARITY 法案概率 32% 历史新低，加密市场对监管突破已不抱短期期望</span></div><div class="ev-body">Polymarket 上 CLARITY Act 年底通过概率从 2 月的 82% 跌至 <span class="hl">32%</span>。参议院夏季休会前通过无望。BTC ETF 流入虽有恢复但远不及 3 月高峰。Kimi K3 引发的 AI 算力需求担忧意外带动了资金从 AI 芯片股回流加密——"叙事独立资产"的逻辑在逐步被市场认可。</div></div>
-</div></div>
-
-<div class="person"><div class="person-header crypto"><span class="pnum">17</span><span class="pname">Michael Saylor</span><span class="ptitle">Strategy 创始人/执行主席</span><span class="flag us">🇺🇸</span></div>
-<div class="events"><div class="ev"><div class="ev-head"><span class="tag invest">📊 持仓不变</span><span class="ev-label">843,706 BTC 持仓不动，两次卖币后恢复静默，市场等待下一信号</span></div><div class="ev-body">7 月 6 日第二笔 <span class="hl">$2.16 亿</span> BTC 出售后 Saylor 维持静默。Strategy 仍持有 <span class="hl">843,706 BTC</span>（~$540 亿）。BTC 从 $62K 反弹至 $64.5K 期间，市场对 Saylor 卖币已明显"信号疲劳"——两次卖币后 BTC 反而走高，说明市场正在将 Strategy 的卖币行为从"基本面信号"降级为"企业财务操作"。</div></div></div></div>
-
-<div class="person"><div class="person-header crypto"><span class="pnum">18</span><span class="pname">Arthur Hayes</span><span class="ptitle">BitMEX 联合创始人 · Maelstrom CIO</span><span class="flag us">🇺🇸</span></div>
-<div class="events"><div class="ev"><div class="ev-head"><span class="tag invest">🎯 框架验证</span><span class="ev-label">伊朗战争升级→油价冲 $80→法币压力→BTC 长期受益，逻辑链全验证</span></div><div class="ev-body">Hayes 5 月核心论点——地缘冲突加速法币贬值→BTC 长期受益——获 7 月伊朗局势完美验证：美军阵亡 17+ 人、伊朗中止停火协议、Trump 威胁打击核设施、油价逼近 $80。BTC 在此期间保持 $60K 以上韧性，未随传统风险资产同步下跌。Maelstrom 基金维持"最大风险"模式。</div></div></div></div>
+<div class="person"><div class="person-header fin"><span class="pnum">14</span><span class="pname">Larry Fink</span><span class="ptitle">BlackRock CEO</span><span class="flag us">🇺🇸</span></div><div class="events"><div class="ev"><div class="ev-head"><span class="tag invest">📊 IBIT 流入</span><span class="ev-label">BlackRock BTC ETF 连续 4 天流入，Fink 乐观论调获市场验证</span></div><div class="ev-body">IBIT 单日净流入 $1.38 亿，连续 4 天净流入。Fink 7 月中旬"BTC 基本面未受损"的判断在 BTC 突破 $65K 的过程中获得验证。</div></div></div></div>
 
 <h2 class="bs-title"><span class="d-pol"></span>🏛️ 政界</h2>
 
-<div class="person"><div class="person-header pol"><span class="pnum">19</span><span class="pname">Donald Trump</span><span class="ptitle">美国总统</span><span class="flag us">🇺🇸</span></div>
-<div class="events">
-<div class="ev"><div class="ev-head"><span class="tag warn">🔥 伊朗战争</span><span class="ev-label">美军阵亡 17+ 人、420+ 人受伤，伊朗中止停火协议，第八夜空袭持续</span></div><div class="ev-body">7 月 17 日伊朗弹道导弹和无人机攻击约旦 Muwaffaq Salti 空军基地，<strong>2 名美军死亡</strong>、1 人失踪。7 月 19 日第 3 名美军在伊拉克北部处理伊朗无人机未爆弹时殉职——冲突自 2/28 爆发以来美军累计阵亡 <strong>17 人</strong>（失踪者可能为 18 人），<strong>420+ 人受伤</strong>。超 <span class="hl">50,000 美军</span>部署于中东。<br><br>Trump 回应：称这是"非常悲伤的事"，但坚称"他们这样做是因为不想看到伊朗拥有核武器"。当被问及伊朗中止 MoU 停火协议时，Trump 对 NewsNation 说——<strong>"我完全不在乎。"</strong>伊朗最高领袖 Mojtaba Khamenei 回应称 Trump 的签名"毫无价值"，并警告若空袭再持续两到三天，伊朗将进入"进攻性和破坏性"阶段。美军连续第八夜实施空袭，目标包括伊朗海岸监视、防空系统、海军作战能力和 IRGC 部队。核心死结仍是<strong>霍尔木兹海峡控制权</strong>。</div></div>
-<div class="ev"><div class="ev-head"><span class="tag policy">🇨🇳 访华后续</span><span class="ev-label">Trump-Xi 北京峰会后续：$300 亿关税削减公众评论已截止，结果待公布</span></div><div class="ev-body">7/10 截止的中美各 $300 亿非敏感商品关税削减公众评论期已过。中美贸易委员会机制持续运转。同时 USTR 针对巴西 25% 关税提案、越南第三轮知识产权调查同步推进。</div></div>
-</div></div>
+<div class="person"><div class="person-header pol"><span class="pnum">15</span><span class="pname">Donald Trump</span><span class="ptitle">美国总统</span><span class="flag us">🇺🇸</span></div><div class="events"><div class="ev"><div class="ev-head"><span class="tag warn">🔥 伊朗+股市</span><span class="ev-label">威胁打击发电厂+桥梁，第九夜空袭；科技股抛售+加息重燃压力</span></div><div class="ev-body">Trump 7/20 最新威胁：若伊朗不恢复谈判将打击其<strong>发电厂和桥梁</strong>。同时面临多重压力：Dow 跌 307 点、油价 $91 推高通胀预期、9 月加息概率 63%、$39 万亿国债利息飙升。Qatar/Pakistan 10 天停火提案未获正式回应，霍尔木兹海峡仍实质性关闭。</div></div></div></div>
 
-<div class="person"><div class="person-header pol"><span class="pnum">20</span><span class="pname">Scott Bessent</span><span class="ptitle">美国财政部长 · 前 Key Square 宏观基金创始人</span><span class="flag us">🇺🇸</span></div>
-<div class="events"><div class="ev"><div class="ev-head"><span class="tag policy">🏦 多重斡旋</span><span class="ev-label">同时推进 OpenAI 股权方案、联储利率立场协调、加密 CLARITY 法案三大事项</span></div><div class="ev-body">Bessent 继续在 Trump-Warsh 之间扮演缓冲角色——公开表态"Fed 等待伊朗冲突影响明朗化后再行动是合理的"为 Warsh 的观望策略提供财政部层面背书。同时推进 Altman 的 5% 政府股权方案和 CLARITY 加密法案的立法进程。</div></div></div></div>
+<div class="person"><div class="person-header pol"><span class="pnum">16</span><span class="pname">Scott Bessent</span><span class="ptitle">美国财政部长</span><span class="flag us">🇺🇸</span></div><div class="events"><div class="ev"><div class="ev-head"><span class="tag policy">🏦 加息压力</span><span class="ev-label">油价 $91 推高通胀，Bessent 的"等待观望"立场面临考验</span></div><div class="ev-body">Bessent 此前为 Warsh 提供的"Fed 等待伊朗影响明朗化"政治掩护正面临油价 $91 的现实压力。若 7/29 FOMC 转向鹰派、9 月加息落地，Bessent 在 Trump 和 Warsh 之间的缓冲角色将更加艰难。</div></div></div></div>
 
-<div class="person"><div class="person-header pol"><span class="pnum">21</span><span class="pname">David Sacks</span><span class="ptitle">白宫 AI 与加密沙皇</span><span class="flag us">🇺🇸</span></div>
-<div class="events"><div class="ev"><div class="ev-head"><span class="tag policy">🤖 Kimi K3 冲击</span><span class="ev-label">中国开源模型超越 GPT-5.6 动摇美国 AI 管制逻辑，政策面临重新校准</span></div><div class="ev-body">Sacks 主导的 AI 模型出口管制体系面临根本性挑战：如果中国开源模型（Kimi K3）已能在基准测试上击败 GPT-5.6，那么限制美国闭源模型发布的政策逻辑就需要彻底重新评估。Sacks 正面临在国家安全和全球 AI 开源生态之间寻找新平衡的压力。</div></div></div></div>
+<div class="person"><div class="person-header pol"><span class="pnum">17</span><span class="pname">David Sacks</span><span class="ptitle">白宫 AI 与加密沙皇</span><span class="flag us">🇺🇸</span></div><div class="events"><div class="ev"><div class="ev-head"><span class="tag policy">🤖 WAIC 冲击</span><span class="ev-label">习近平亲临 WAIC+中国 108 款芯片全产业链亮相，Sacks 管制框架承压</span></div><div class="ev-body">WAIC 2026 展现的中国 AI 全产业链实力使 Sacks 主导的美国 AI 出口管制框架面临更复杂的挑战：108 款芯片、261 款大模型、300+ 台机器人集体亮相——管制是否还能有效遏制中国 AI 进步？</div></div></div></div>
 
-<div class="person"><div class="person-header pol"><span class="pnum">22</span><span class="pname">习近平 / 李强</span><span class="ptitle">国家主席 / 国务院总理</span><span class="flag cn">🇨🇳</span></div>
-<div class="events"><div class="ev"><div class="ev-head"><span class="tag policy">🤝 WAIC 信号</span><span class="ev-label">WAIC 2026 成为国家 AI 实力展示窗口，端侧 AI 集中备案加速</span></div><div class="ev-body">WAIC 2026（7/17-19）上中国 AI 产业链全面亮相——从华为昇腾 950（1 EFLOPS）、字节豆包手机、腾讯混元 Hy3 登顶全球调用榜、阿里平头哥真武 M890 芯片，到 Kimi K3 跑赢 GPT-5.6。7 款端侧生成式 AI 同时完成备案（豆包/Apple 智能/华为小艺等），标志着中国消费级 AI 进入规模化合规阶段。高盛预测中国 AI 收入 5 年 25 倍增长（350 亿→8,790 亿），但 2026 年全行业仍处"投入阵痛期"，商业化拐点或在 2027-2028 年。</div></div></div></div>
+<div class="person"><div class="person-header pol"><span class="pnum">18</span><span class="pname">李强</span><span class="ptitle">国务院总理 · WAIC 陪同习近平出席</span><span class="flag cn">🇨🇳</span></div><div class="events"><div class="ev"><div class="ev-head"><span class="tag policy">📊 产业政策</span><span class="ev-label">上海 AI 市值占比首过半，高盛"做多中国 AI"</span></div><div class="ev-body">李强陪同习近平出席 WAIC。上海信息技术类市值占比从 21.8%→51.7% 首次过半，一年内千亿市值公司从 16 家→26 家。燧原/壁仞/天数智芯/曦智科技等加速 IPO。高盛"做多中国 AI 全产业链"研报引爆市场。2026 GDP 目标 5% 不变。</div></div></div></div>
 
-<div class="signals">
-  <h3>🔑 五大关键信号 · 7月20日</h3>
-  <div class="signal"><span class="level">🔴🔴🔴🔴🔴</span><span class="text"><strong>伊朗战争进入最危险阶段：</strong>美军阵亡 17+ 人、伊朗中止停火协议、Trump"完全不在乎"、Mojtaba Khamenei 威胁"进攻性阶段"。油价 $80+、50,000 美军部署中东。霍尔木兹海峡控制权是根本死结，外交窗口正在关闭。</span></div>
-  <div class="signal"><span class="level">🔴🔴🔴🔴🔴</span><span class="text"><strong>WAIC 2026 标志中国 AI 从追赶到正面竞争：</strong>腾讯混元 Hy3 登顶全球 API 调用榜、华为昇腾 950 真机 1 EFLOPS、Kimi K3 跑赢 GPT-5.6、字节豆包手机首秀——中国 AI 产业链首次在全球范围内展现出"全面对标"的实力。</span></div>
-  <div class="signal"><span class="level">🔴🔴🔴🔴</span><span class="text"><strong>Warsh 首次口风软化：</strong>"通胀风险在消退"八个字改写市场预期，7 月加息概率骤降至 17%。但 Fed 会议纪要首提 AI 为独立通胀压力——AI 军备竞赛正通过电价和芯片价格推高通胀，鹰派转向的长期逻辑未变。</span></div>
-  <div class="signal"><span class="level">🔴🔴🔴</span><span class="text"><strong>中国 AI 从"秀肌肉"切换到"落地战"：</strong>DeepSeek 和智谱双双缺席 WAIC——行业信号清晰：能赚钱比能跑分重要。字节豆包手机 10 万台试水、腾讯元宝打通京东生态——消费级 AI 商业化拐点正在逼近。</span></div>
-  <div class="signal"><span class="level">🔴🔴🔴</span><span class="text"><strong>BTC 等待 7/29 FOMC 方向选择：</strong>$60K-$68K 箱体运行近两个月，MACD 零轴持平预示突破。Warsh 若继续软化→BTC 测试 $70K。但伊朗战争升级+CLARITY 概率新低构成双重压力。7/29 是关键催化剂。</span></div>
-</div>
+<div class="signals"><h3>🔑 五大关键信号 · 7月21日</h3>
+<div class="signal"><span class="level">🔴🔴🔴🔴🔴</span><span class="text"><strong>习近平亲临 WAIC 2026：</strong>中国最高领导人首次亲临 AI 大会，108 款芯片+261 款大模型+300 台机器人集体亮相。上海 AI 市值占比首次过半。信号无可置疑——AI 已是中国最高战略优先级。</span></div>
+<div class="signal"><span class="level">🔴🔴🔴🔴</span><span class="text"><strong>油价 $91 颠覆加息预期：</strong>九月加息概率从 17%→63%。Warsh"通胀在消退"的判断被推翻。对冲基金 8 周 6 周抛售科技股创十年纪录。7/29 FOMC+本周 Big Tech 财报=市场方向选择窗口。</span></div>
+<div class="signal"><span class="level">🔴🔴🔴</span><span class="text"><strong>BTC $65,700 突破一个月新高：</strong>战争+加息双重压力下守住 $65K。ETF 连续 4 天流入、长持者控制 79% 流通量、恐惧指数升至 29。7/29 FOMC 是决定性催化剂。</span></div>
+<div class="signal"><span class="level">🔴🔴🔴</span><span class="text"><strong>伊朗 10 天停火提案悬而未决：</strong>Qatar/Pakistan 紧急调解，双方均未接受。Trump 威胁打击发电厂。油价 $91 推高全球通胀。霍尔木兹海峡仍实质性关闭。</span></div>
+<div class="signal"><span class="level">🔴🔴🔴</span><span class="text"><strong>中国 AI"模型+芯片"全栈格局成型：</strong>华为/阿里/百度/字节/DeepSeek 五家全部铺开自研芯片。DeepSeek/智谱缺席 WAIC——从秀肌肉到落地战。全球资本加速从美股科技向中国 AI 轮动。</span></div></div>
 
-<div class="footer">
-  <p>📰 每日大佬追踪 · 自动推送 · 信息全部来自公开信源 · 更新于 2026-07-20</p>
-  <p style="margin-top:4px;">WAIC 官方 · 腾讯研究院 · 界面 · 36氪 · CNBC · Nasdaq · Time · CoinDesk · Glassnode · Al-Monitor</p>
-</div>
-
-<script>
-function doSearch(){var q=document.getElementById('searchBox').value.trim().toLowerCase();document.querySelectorAll('mark').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m)});var people=document.querySelectorAll('.person');var sections=document.querySelectorAll('.bs-title');var found=0;if(q.length<2){people.forEach(function(p){p.style.display=''});sections.forEach(function(s){s.style.display=''});var nr=document.getElementById('noResults');if(nr)nr.remove();return}people.forEach(function(p){var t=p.textContent.toLowerCase();if(t.includes(q)){p.style.display='';found++;!function(e,s){var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT,null,false),n=[];while(w.nextNode()){var p=w.currentNode.parentNode;if(p.tagName!=='MARK'&&p.tagName!=='SCRIPT'&&p.tagName!=='STYLE')n.push(w.currentNode)}n.forEach(function(n){var t=n.textContent,i=t.toLowerCase().indexOf(s);if(i>=0){var m=document.createElement('mark');m.textContent=t.substring(i,i+s.length);var a=document.createTextNode(t.substring(i+s.length));n.textContent=t.substring(0,i);n.parentNode.insertBefore(m,n.nextSibling);n.parentNode.insertBefore(a,m.nextSibling)}})}(p,q)}else{p.style.display='none'}});sections.forEach(function(s){var n=s.nextElementSibling,h=false;while(n&&!n.classList.contains('bs-title')){if(n.classList.contains('person')&&n.style.display!=='none')h=true;n=n.nextElementSibling}s.style.display=h?'':'none'});var nr=document.getElementById('noResults');if(nr)nr.remove();if(found===0){var msg=document.createElement('div');msg.id='noResults';msg.style.cssText='text-align:center;padding:40px;color:#94a3b8;font-size:15px';msg.textContent='未找到匹配结果，请尝试其他关键词';var first=document.querySelector('.bs-title');if(first)first.before(msg)}}
-</script>
-</body>
-</html>
+<div class="footer"><p>📰 每日大佬追踪 · 自动推送 · 信息全部来自公开信源 · 更新于 2026-07-21</p><p style="margin-top:4px">WAIC 官方 · CoinDesk · 高盛 · Bloomberg · Reuters · 36氪 · 文汇 · 香港经济日报</p></div>
+<script>function doSearch(){var q=document.getElementById('searchBox').value.trim().toLowerCase();document.querySelectorAll('mark').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m)});var people=document.querySelectorAll('.person');var sections=document.querySelectorAll('.bs-title');var found=0;if(q.length<2){people.forEach(function(p){p.style.display=''});sections.forEach(function(s){s.style.display=''});var nr=document.getElementById('noResults');if(nr)nr.remove();return}people.forEach(function(p){var t=p.textContent.toLowerCase();if(t.includes(q)){p.style.display='';found++;!function(e,s){var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT,null,false),n=[];while(w.nextNode()){var p=w.currentNode.parentNode;if(p.tagName!=='MARK'&&p.tagName!=='SCRIPT'&&p.tagName!=='STYLE')n.push(w.currentNode)}n.forEach(function(n){var t=n.textContent,i=t.toLowerCase().indexOf(s);if(i>=0){var m=document.createElement('mark');m.textContent=t.substring(i,i+s.length);var a=document.createTextNode(t.substring(i+s.length));n.textContent=t.substring(0,i);n.parentNode.insertBefore(m,n.nextSibling);n.parentNode.insertBefore(a,m.nextSibling)}})}(p,q)}else{p.style.display='none'}});sections.forEach(function(s){var n=s.nextElementSibling,h=false;while(n&&!n.classList.contains('bs-title')){if(n.classList.contains('person')&&n.style.display!=='none')h=true;n=n.nextElementSibling}s.style.display=h?'':'none'});var nr=document.getElementById('noResults');if(nr)nr.remove();if(found===0){var msg=document.createElement('div');msg.id='noResults';msg.style.cssText='text-align:center;padding:40px;color:#94a3b8;font-size:15px';msg.textContent='未找到匹配结果，请尝试其他关键词';var first=document.querySelector('.bs-title');if(first)first.before(msg)}}</script>
+</body></html>

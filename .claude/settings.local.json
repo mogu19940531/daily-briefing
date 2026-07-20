@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//usr/local/bin/**)",
+      "Bash(mdfind -name \"gh\" -onlyin /Applications)",
+      "Bash(curl -L --connect-timeout 30 --max-time 600 \"https://github.com/cli/cli/releases/download/v2.93.0/gh_2.93.0_macOS_arm64.zip\" -o /tmp/gh.zip)",
+      "Read(//private/tmp/**)",
+      "Bash(unzip -o /tmp/gh.zip -d /tmp/gh-extract)",
+      "Read(//tmp/**)",
+      "Bash(curl -v --connect-timeout 30 https://github.com/login/oauth/access_token -X POST -d \"client_id=test&code=test&redirect_uri=http://localhost\")",
+      "Bash(gh auth *)",
+      "Bash(npx skills *)",
+      "WebSearch",
+      "Bash(pip3 install *)",
+      "Bash(gh repo *)",
+      "Bash(curl -sL \"https://raw.githubusercontent.com/jackwener/OpenCLI/main/README.md\")",
+      "Bash(npm install *)",
+      "Bash(opencli --version)",
+      "Bash(opencli list *)",
+      "Bash(python3 *)",
+      "Bash(open *)",
+      "Bash(curl -sI \"https://gist.github.com/mogu19940531/b2874a7bc12b4a507d2329598f2f600a\")",
+      "Bash(gh api *)",
+      "Bash(curl -sI \"https://gist.githubusercontent.com/mogu19940531/b2874a7bc12b4a507d2329598f2f600a/raw/daily-briefing.html\")"
+    ]
+  }
+}
