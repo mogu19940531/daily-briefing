@@ -21,7 +21,11 @@
       "Bash(open *)",
       "Bash(curl -sI \"https://gist.github.com/mogu19940531/b2874a7bc12b4a507d2329598f2f600a\")",
       "Bash(gh api *)",
-      "Bash(curl -sI \"https://gist.githubusercontent.com/mogu19940531/b2874a7bc12b4a507d2329598f2f600a/raw/daily-briefing.html\")"
+      "Bash(curl -sI \"https://gist.githubusercontent.com/mogu19940531/b2874a7bc12b4a507d2329598f2f600a/raw/daily-briefing.html\")",
+      "Bash(git rm *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push *)"
     ]
   }
 }
