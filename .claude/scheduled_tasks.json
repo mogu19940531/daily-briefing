@@ -5,11 +5,11 @@
       "cron": "3 8 * * *",
       "prompt": "生成今日全球重大新闻，覆盖中美两国，涵盖国际政策、经济、金融、科技、股票五大领域，目标30条以上。输出为完整的 HTML 网页，写入文件 /Users/oran/Documents/cc/news/index.html（直接覆盖）。\n\n## 信息源（仅免费公开源）\n🇨🇳 中国：财联社、华尔街见闻、第一财经、界面新闻、21世纪经济报道、经济观察网、每日经济新闻、财经网、新浪财经、东方财富网、雪球、36氪、晚点LatePost。KOL微博：任泽平、洪灏、洪榕、付鹏、管清友、但斌、陈达美股投资。\n🇺🇸 美国：Reuters、CNBC、MarketWatch、Seeking Alpha、TechCrunch、The Verge、Ars Technica。X账号：@kobeissiletter @dylan522p @firstadopter @convertbond @dariusdale42 @tengyanai @gerberkawasaki @wolf_financial。中文X：@xingpt @0xxsmart @_wmoon @amy6tina @bboczeng @lianyanshe @xiaomustock @tj_research @jackli727。\n\n## 搜索策略\n执行至少6个并行的 WebSearch，当日日期是当前实际日期：\n1. 中美关系/国际政策（中英文）\n2. 中国经济/政策/金融\n3. 美国经济/美联储/全球宏观\n4. A股/港股/美股行情与个股\n5. 科技/AI/半导体\n6. 大宗商品/加密货币/中东地缘\n\nHTML 设计规范：深色渐变头部 #1A1A2E→#0F3460，粘性导航栏带日期和分类徽章。8卡片数据仪表盘（标普500、纳指、上证、创业板、恒指、WTI、黄金、比特币）。黄色背景摘要框。五色板块（红/蓝/绿/紫/橙左侧边框），每个板块≥6/6/8/8/4条。新闻卡片白色圆角阴影。涨红(#D64045)跌绿(#1A8A4A)。系统字体栈含PingFang SC。max-width 1100px响应式。所有数据来自搜索结果不可编造。每条80-150字+来源标签。文件需完整自包含<html>到</html>。",
       "createdAt": 1784434892992,
+      "lastFiredAt": 1784680709574,
       "recurring": true,
       "createdBySessionId": "3e6d9a88-4e52-4c57-9420-d409157923dc",
       "createdByPid": 27771,
-      "createdByProcStart": "Tue Jun  2 13:44:47 2026",
-      "lastFiredAt": 1784510858940
+      "createdByProcStart": "Tue Jun  2 13:44:47 2026"
     }
   ]
 }
