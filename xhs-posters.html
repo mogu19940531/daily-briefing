@@ -1,72 +1,77 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>727全球AI大事件 — 小红书海报</title>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>今日全球AI大事件 — 小红书海报</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@700;900&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#0f0f0f;display:flex;flex-direction:column;align-items:center;gap:48px;padding:48px 16px;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
 
-/* ── Master Title ── */
 .master-title{text-align:center;color:#fff;margin-bottom:8px}
 .master-title .pre{font-size:13px;letter-spacing:.3em;color:#94a3b8;text-transform:uppercase;margin-bottom:4px}
 .master-title hgroup{font-family:'Inter',sans-serif}
-.master-title hgroup .num{font-size:72px;font-weight:900;background:linear-gradient(135deg,#f59e0b,#ef4444,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
-.master-title hgroup .sub{font-size:18px;font-weight:700;color:#f1f5f9;letter-spacing:.2em;margin-top:4px}
+.master-title hgroup .num{font-size:64px;font-weight:900;background:linear-gradient(135deg,#f59e0b,#ef4444,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.master-title hgroup .sub{font-size:18px;font-weight:700;color:#f1f5f9;letter-spacing:.15em;margin-top:4px}
 
-/* ── Poster Card ── */
 .poster{width:375px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-.poster .hero{height:220px;position:relative;overflow:hidden;display:flex;align-items:flex-end}
-.poster .hero .hero-img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%}
-.poster .hero .gradient{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.7) 100%)}
-.poster .hero .hero-name{position:relative;z-index:1;padding:0 24px 20px;color:#fff;font-size:22px;font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,.4)}
-.poster .hero .hot-tag{position:absolute;top:14px;right:14px;background:#FF2442;color:#fff;font-size:11px;font-weight:800;padding:5px 14px;border-radius:20px;z-index:2;letter-spacing:.05em;box-shadow:0 2px 8px rgba(255,36,66,.4)}
-.poster .body{padding:18px 24px 22px}
-.poster .body h2{font-size:18px;font-weight:900;line-height:1.4;margin-bottom:12px;color:#111}
-.poster .body h2 .hl{background:linear-gradient(180deg,transparent 55%,#fef08a 55%);padding:0 2px}
-.poster .body .text{font-size:13.5px;line-height:1.9;color:#4b5563}
-.poster .body .text p{margin-bottom:9px;text-indent:2em}
-.poster .body .text p:last-child{margin-bottom:0}
-.poster .body .text .kn{font-weight:700;color:#1a1a2e}
-.poster .body .text .nb{font-weight:800;background:linear-gradient(180deg,transparent 55%,#fef08a 55%);padding:0 3px}
-.poster .body .quote{background:#fef3c7;border-radius:10px;padding:12px 16px;margin:12px 0;border-left:4px solid #f59e0b;font-size:14px;font-weight:700;line-height:1.7;color:#92400e}
-.poster .body .quote .by{font-size:11px;color:#a16207;font-weight:400;margin-top:4px;display:block}
-.poster .footer{padding:10px 24px 16px;font-size:11px;color:#9ca3af;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f3f4f6}
-.poster .footer .date-tag{background:#f3f4f6;padding:3px 10px;border-radius:12px;font-weight:600}
 
-/* ── Hero image placeholders ── */
-.hero-musk{background:#1a1a2e}
-.hero-musk-altman{background:linear-gradient(135deg,#1a1a2e,#3b0764)}
-.hero-tesla{background:linear-gradient(135deg,#450a0a,#991b1b)}
-.hero-google{background:linear-gradient(135deg,#052e16,#166534)}
-.hero-kimi{background:linear-gradient(135deg,#1e1b4b,#5b21b6)}
+/* ── Hero with photos ── */
+.hero{height:260px;position:relative;overflow:hidden}
+.hero.dual{display:flex}
+.hero.dual .hero-half{flex:1;position:relative;overflow:hidden}
+.hero.dual .hero-half img{width:100%;height:100%;object-fit:cover}
+.hero.single img{width:100%;height:100%;object-fit:cover}
+.hero .gradient{position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(0,0,0,.85) 100%);z-index:1}
+.hero .name-bar{position:absolute;bottom:0;left:0;right:0;z-index:2;padding:0 20px 16px;display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
+.hero .name-bar .nm{color:#fff;font-size:18px;font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,.6);text-align:center;line-height:1.3}
+.hero .name-bar .nm .role{display:block;font-size:11px;font-weight:400;opacity:.8;margin-top:2px}
+.hero .hot-tag{position:absolute;top:14px;right:14px;background:#FF2442;color:#fff;font-size:11px;font-weight:800;padding:5px 14px;border-radius:20px;z-index:3;letter-spacing:.05em;box-shadow:0 2px 8px rgba(255,36,66,.4)}
+
+/* ── Body ── */
+.body{padding:18px 24px 22px}
+.body h2{font-size:18px;font-weight:900;line-height:1.4;margin-bottom:12px;color:#111}
+.body h2 .hl{background:linear-gradient(180deg,transparent 55%,#fef08a 55%);padding:0 2px}
+.body .text{font-size:13.5px;line-height:1.9;color:#4b5563}
+.body .text p{margin-bottom:9px;text-indent:2em}
+.body .text p:last-child{margin-bottom:0}
+.body .text .kn{font-weight:700;color:#1a1a2e}
+.body .text .nb{font-weight:800;background:linear-gradient(180deg,transparent 55%,#fef08a 55%);padding:0 3px}
+.body .quote{background:#fef3c7;border-radius:10px;padding:12px 16px;margin:12px 0;border-left:4px solid #f59e0b;font-size:14px;font-weight:700;line-height:1.7;color:#92400e;text-indent:0}
+.body .quote .by{font-size:11px;color:#a16207;font-weight:400;margin-top:4px;display:block}
+
+.footer{padding:10px 24px 16px;font-size:11px;color:#9ca3af;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f3f4f6}
+.footer .date-tag{background:#f3f4f6;padding:3px 10px;border-radius:12px;font-weight:600}
+.footer a{color:#2563eb;text-decoration:none}
 
 @media(max-width:420px){.poster{width:100%;border-radius:0}}
 </style></head><body>
 
-<div class="master-title"><div class="pre">2026.07.27 · GLOBAL AI</div><hgroup><div class="num">727</div><div class="sub">全球 AI 大事件</div></hgroup></div>
+<div class="master-title"><div class="pre">2026.07.27 · GLOBAL AI</div><hgroup><div class="num">今日</div><div class="sub">全球 AI 大事件</div></hgroup></div>
 
-<!-- ═══ 1: Musk & Huang 力挺中国 AI ═══ -->
-<div class="poster"><div class="hero hero-musk">
-<div class="hero-name">埃隆·马斯克<br><span style="font-size:14px;font-weight:500;opacity:.9">× 黄仁勋</span></div>
+<!-- ═══ 1: 马斯克 & 黄仁勋 力挺中国AI ═══ -->
+<div class="poster"><div class="hero dual">
+<div class="hero-half"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Elon_Musk_Royal_Society_%28crop2%29.jpg/440px-Elon_Musk_Royal_Society_%28crop2%29.jpg" alt="埃隆·马斯克"><div class="gradient"></div><div class="name-bar"><div class="nm">埃隆·马斯克<span class="role">Tesla/SpaceX/xAI CEO</span></div></div></div>
+<div class="hero-half"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Jensen-Huang-Taipei-TiT-20240529-182015.jpg/440px-Jensen-Huang-Taipei-TiT-20240529-182015.jpg" alt="黄仁勋"><div class="gradient"></div><div class="name-bar"><div class="nm">黄仁勋<span class="role">NVIDIA CEO</span></div></div></div>
 <div class="hot-tag">🌊 同日发声</div></div>
 <div class="body"><h2>马斯克和黄仁勋<span class="hl">同日发声</span>：中国AI，美国挡不住</h2><div class="text">
-<p>7月25日，特斯拉CEO<span class="kn">马斯克</span>和英伟达CEO<span class="kn">黄仁勋</span>几乎同时公开发声，形成罕见的两大科技领袖"同日站台中国AI"的名场面。</p>
-<div class="quote">"未来某个时刻中国极有可能成为AI领导者，美国就算禁用中国模型也挡不住。"<span class="by">—— 埃隆·马斯克</span></div>
+<p>7月25日，特斯拉CEO<span class="kn">埃隆·马斯克</span>和英伟达CEO<span class="kn">黄仁勋</span>几乎同时公开发声，形成罕见的两大科技领袖"同日站台中国AI"的名场面。</p>
+<div class="quote">"未来某个时刻中国极有可能成为AI领导者，美国就算禁用中国模型也挡不住。"<span class="by">—— 马斯克</span></div>
 <p>黄仁勋呼应：<span class="kn">"中国注定会产出卓越的AI技术，应当继续向他们学习、与他们合作。"</span></p>
 <p>导火索是<span class="kn">杨植麟的月之暗面</span>——Kimi K3在基准测试跑赢GPT-5.6，美国政府内部有人提议封杀中国AI模型。但<span class="nb">英伟达、微软、Meta等20+科技巨头</span>联署公开信反对，称封杀将"损害美国自身AI竞争力"。硅谷正形成"反AI封锁统一战线"。</p>
 </div></div><div class="footer"><span>📎 观点网 · 星岛日报 · 香港经济日报</span><span class="date-tag">2026.07.27</span></div></div>
 
-<!-- ═══ 2: Musk-Altman 和解 ═══ -->
-<div class="poster"><div class="hero hero-musk-altman">
-<div class="hero-name">埃隆·马斯克<br><span style="font-size:14px;font-weight:500;opacity:.9">× Sam Altman</span></div>
+<!-- ═══ 2: 马斯克 & Sam Altman 和解 ═══ -->
+<div class="poster"><div class="hero dual">
+<div class="hero-half"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Elon_Musk_Royal_Society_%28crop2%29.jpg/440px-Elon_Musk_Royal_Society_%28crop2%29.jpg" alt="马斯克"><div class="gradient"></div><div class="name-bar"><div class="nm">埃隆·马斯克</div></div></div>
+<div class="hero-half"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Sam_Altman_TechCrunch_SF_2019_%28cropped%29.jpg/440px-Sam_Altman_TechCrunch_SF_2019_%28cropped%29.jpg" alt="Sam Altman"><div class="gradient"></div><div class="name-bar"><div class="nm">山姆·奥特曼<span class="role">OpenAI CEO</span></div></div></div>
 <div class="hot-tag">🤝 六年首次</div></div>
-<div class="body"><h2>马斯克最新发言：愿与Sam <span class="hl">冰释前嫌</span></h2><div class="text">
-<p>7月23日，马斯克接受《经济学人》专访，被问及是否愿意与OpenAI的Sam Altman合作。两人自2015年共同创办OpenAI，到2018年决裂、2024年对簿公堂（马斯克索赔<span class="nb">$1,500亿</span>）、今年7月马斯克还在X平台七次怒斥Sam为"骗子"——六年恩怨，几乎无人相信有转圜余地。</p>
-<div class="quote">"如果为了全世界的利益，我愿意放下彼此之间的个人恩怨。"<span class="by">—— 埃隆·马斯克，《经济学人》专访</span></div>
-<p>这是马斯克<span class="nb">第一次</span>公开表达与Sam和解的意愿。他同时呼吁各大AI实验室在新模型发布前互相审查安全问题——不只是美国公司之间，中国的AI实验室也应加入。需要注意的是，今年5月陪审团已驳回马斯克对OpenAI的主体诉讼（诉讼时效已过），目前仅剩反垄断余案在调解中。但马斯克仍可上诉。</p>
+<div class="body"><h2>马斯克最新发言：愿与奥特曼<span class="hl">冰释前嫌</span></h2><div class="text">
+<p>7月23日，马斯克接受《经济学人》专访，被问及是否愿意与OpenAI的<span class="kn">山姆·奥特曼</span>合作。两人自2015年共同创办OpenAI，到2018年决裂、2024年对簿公堂（马斯克索赔<span class="nb">$1,500亿</span>）、今年7月马斯克还在X平台七次怒斥奥特曼为"骗子"——六年恩怨，几乎无人相信有转圜余地。</p>
+<div class="quote">"如果为了全世界的利益，我愿意放下彼此之间的个人恩怨。"<span class="by">—— 马斯克，《经济学人》专访</span></div>
+<p>这是马斯克<span class="nb">第一次</span>公开表达与奥特曼和解的意愿。他同时呼吁各大AI实验室在新模型发布前互相审查安全问题——不只是美国公司之间，中国的AI实验室也应加入。需要注意的是，今年5月陪审团已驳回马斯克对OpenAI的主体诉讼（诉讼时效已过），目前仅剩反垄断余案在调解中。</p>
 </div></div><div class="footer"><span>📎 经济学人 · TechWeb</span><span class="date-tag">2026.07.27</span></div></div>
 
-<!-- ═══ 3: Tesla Q2 ═══ -->
-<div class="poster"><div class="hero hero-tesla">
-<div class="hero-name">特斯拉 Tesla<br><span style="font-size:14px;font-weight:500;opacity:.9">埃隆·马斯克</span></div>
+<!-- ═══ 3: 特斯拉 Q2 ═══ -->
+<div class="poster"><div class="hero single">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Elon_Musk_Royal_Society_%28crop2%29.jpg/880px-Elon_Musk_Royal_Society_%28crop2%29.jpg" alt="马斯克" style="object-position:top">
+<div class="gradient"></div><div class="name-bar"><div class="nm">埃隆·马斯克<span class="role">Tesla CEO</span></div></div>
 <div class="hot-tag">📉 股价-13%</div></div>
 <div class="body"><h2>特斯拉Q2财报：车卖得很好，<span class="hl">但AI烧钱更快</span></h2><div class="text">
 <p>特斯拉交出了一份让人又喜又忧的Q2成绩单：交付<span class="nb">48万辆</span>（+25%），收入<span class="nb">$282亿</span>创三年最高增速。但利润从哪漏掉了？</p>
@@ -74,9 +79,10 @@ body{background:#0f0f0f;display:flex;flex-direction:column;align-items:center;ga
 <p>市场的拷问很直接：Robotaxi何时上路？Optimus何时进工厂？<span class="nb">$250亿</span>砸下去，何时能看到真金白银？股价次日暴跌<span class="nb">13%</span>——华尔街已经不满足于"相信Musk的vision"，他们要看到结果。</p>
 </div></div><div class="footer"><span>📎 CNBC · Yahoo Finance</span><span class="date-tag">2026.07.27</span></div></div>
 
-<!-- ═══ 4: Google Q2 ═══ -->
-<div class="poster"><div class="hero hero-google">
-<div class="hero-name">谷歌 Google<br><span style="font-size:14px;font-weight:500;opacity:.9">桑达尔·皮查伊</span></div>
+<!-- ═══ 4: 谷歌 Q2 ═══ -->
+<div class="poster"><div class="hero single">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Sundar_pichai_2023.png/880px-Sundar_pichai_2023.png" alt="桑达尔·皮查伊" style="object-position:top">
+<div class="gradient"></div><div class="name-bar"><div class="nm">桑达尔·皮查伊<span class="role">Google/Alphabet CEO</span></div></div>
 <div class="hot-tag">💀 28年首次</div></div>
 <div class="body"><h2>谷歌成立<span class="hl">28年首次</span>季度现金入不敷出，全因AI</h2><div class="text">
 <p>Alphabet Q2收入<span class="nb">$1,198亿</span>（+24%），云业务飙涨82%。但AI烧钱更快——一个季度砸<span class="nb">$449亿</span>在服务器、数据中心和芯片上，比去年几乎翻倍。结果是：<span class="kn">谷歌自2004年上市以来，第一次赚的钱不够花——账面现金净流出。</span></p>
@@ -84,11 +90,14 @@ body{background:#0f0f0f;display:flex;flex-direction:column;align-items:center;ga
 </div></div><div class="footer"><span>📎 CNBC · Nasdaq</span><span class="date-tag">2026.07.27</span></div></div>
 
 <!-- ═══ 5: Kimi K3 ═══ -->
-<div class="poster"><div class="hero hero-kimi">
-<div class="hero-name">杨植麟<br><span style="font-size:14px;font-weight:500;opacity:.9">月之暗面 Moonshot AI</span></div>
+<div class="poster"><div class="hero single" style="background:linear-gradient(135deg,#1e1b4b 0%,#5b21b6 50%,#7c3aed 100%);display:flex;align-items:center;justify-content:center">
+<div style="text-align:center;z-index:2;position:relative">
+<div style="font-size:80px;margin-bottom:8px">🚀</div>
+<div class="nm">杨植麟<span class="role" style="display:block;font-size:11px;font-weight:400;opacity:.8;margin-top:2px">月之暗面 Moonshot AI 创始人</span></div>
+</div>
 <div class="hot-tag">🔥 今日发布</div></div>
 <div class="body"><h2>Kimi K3 <span class="hl">今日正式开源</span>：2.8万亿参数硬刚GPT-5.6</h2><div class="text">
-<p>今天，月之暗面创始人<span class="kn">杨植麟</span>正式开源 Kimi K3——这个<span class="nb">2.8万亿参数</span>的模型在基准测试上同时跑赢了OpenAI的GPT-5.6和Anthropic的Claude Fable 5。中国开源模型<span class="nb">首次</span>在顶级基准上击败美国两大闭源旗舰。</p>
+<p>今天，月之暗面创始人<span class="kn">杨植麟</span>正式开源 Kimi K3——这个<span class="nb">2.8万亿参数</span>的模型在基准测试上同时跑赢了OpenAI的GPT-5.6和Anthropic的Claude Fable 5。中国开源模型<span class="nb">首次</span>在顶级基准上同时击败美国两大闭源旗舰。</p>
 <p>K3的测试成绩已经引发了一场风暴：美国政府内部"封杀派"提议切断中国开源AI访问，但遭硅谷<span class="nb">20+巨头</span>联名反对。马斯克和黄仁勋同日公开站台中国AI，从根本上动摇了封杀派的政治基础。</p>
 <p>今天如果开源模型真正兑现基准测试的性能，意味着<span class="kn">全球任何人都可免费获得与GPT-5.6同等级别的AI</span>。这对OpenAI千亿估值的闭源商业模式，是根本性的挑战。</p>
 </div></div><div class="footer"><span>📎 36氪 · 星岛日报 · 观点网</span><span class="date-tag">2026.07.27</span></div></div>
